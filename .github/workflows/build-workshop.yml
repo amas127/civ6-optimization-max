@@ -1,0 +1,60 @@
+name: Build & Package Workshop Mod
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-workshop:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - name: Install cross-compile toolchain
+        run: |
+          dnf install -y \
+            git \
+            clang \
+            llvm \
+            cmake \
+            ninja-build \
+            python3 \
+            zlib-devel \
+            mingw64-gcc \
+            mingw64-gcc-c++ \
+            mingw64-binutils \
+            mingw64-headers \
+            mingw64-crt \
+            mingw64-winpthreads-static
+
+      - name: Checkout repository with nested submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build, test, verify, and package Workshop mod
+        run: ./build.sh
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: civ6-optimization-max-dist
+          path: |
+            dist/Civ6OptimizationMax-v*.zip
+            dist/Civ6DllLoader-split-proxy-v*.zip
+            dist/Civ6OptimizationMax/SHA256SUMS.txt
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Civ6OptimizationMax-v*.zip
+            dist/Civ6DllLoader-split-proxy-v*.zip
+            dist/Civ6OptimizationMax/SHA256SUMS.txt

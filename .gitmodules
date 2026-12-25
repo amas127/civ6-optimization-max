@@ -1,0 +1,6 @@
+[submodule "Civ6DllLoader"]
+	path = Civ6DllLoader
+	url = https://github.com/amas127/Civ6DllLoader.git
+[submodule "civ6-perf-linux-patch"]
+	path = civ6-perf-linux-patch
+	url = https://github.com/amas127/civ6-perf-linux-patch.git

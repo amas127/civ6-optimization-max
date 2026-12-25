@@ -1,0 +1,65 @@
+[h1]Civ6 Optimization Max[/h1]
+All-in-one, strictly behavior-preserving native + SQL/Lua performance optimization suite for [b]Sid Meier's Civilization VI (Gathering Storm, Steam 1.0.12.74, DX11 & DX12)[/b] on both [b]Windows[/b] and [b]Linux / Steam Deck / Proton[/b].
+
+[b]AffectsSavedGames = 0[/b] — saves remain 100% vanilla-compatible and never depend on this mod.
+
+[h2]Installation[/h2]
+[b]Windows (1-click):[/b]
+[olist]
+[*]Subscribe to this mod.
+[*]Open [b]Additional Content -> Mods[/b] and enable [b]Civ6 Optimization Max[/b] (disable [i]Civ6 Performance (Full/Compatible)[/i] if previously installed).
+[*]Start or load any Gathering Storm game once — the bundled thin shell automatically installs our split-proxy [b]Civ6DllLoader[/b] ([code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code]) into [code]Base/Binaries/Win64Steam/[/code] and restarts the game once.
+[*]Confirm the gear icon appears in the top-right corner of the main menu with both [b]Enable Global Plugins[/b] and [b]Enable GameCore Plugins[/b] checked.
+[/olist]
+
+[b]Linux / Steam Deck / Proton:[/b]
+[olist]
+[*]Subscribe to this mod.
+[*]In Steam -> Right-click [b]Sid Meier's Civilization VI[/b] -> [b]Properties[/b] -> [b]Launch Options[/b], paste:
+[code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
+(Optional on kernels with ntsync: [code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code])
+[*]Launch Civ 6, enable [b]Civ6 Optimization Max[/b] in [b]Additional Content -> Mods[/b], and start or load any Gathering Storm game once. The bundled thin shell automatically installs the split-proxy [code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code] straight from Workshop — [b]no manual file copying needed[/b].
+[*]Restart Civ 6 once and confirm the gear icon appears in the top-right of the main menu.
+[/olist]
+
+[h2]What's Included[/h2]
+[b]Global Host ([code]Civ6PerfLinux_Global.dll[/code] — DX11 & DX12):[/b]
+[list]
+[*][b]SyncFix[/b] — O(1) 24-byte open-addressed [code]FlatKeyMap[/code] for [code]FGameSyncManager[/code]
+[*][b]SaveList[/b] — 64 KiB save-header read-ahead + scoped 128 KiB LRU read-ahead for [code].Civ6Save[/code] loading
+[*][b]ModQuery[/b] — single shared [code]Mods.sqlite[/code] lock per UI burst + fast Workshop path compare
+[*][b]FastIO[/b] — 256 KiB write-behind buffer scoped to save writes
+[*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] throttler + CPUID [code]0x1A[/code] hybrid P-core TBB pinning
+[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA tuning (32 MiB cache, RAM temp store, fast ephemeral cache dumps)
+[*][b]LoadFast[/b] — active-language [code]<LocalizedText>[/code] XML filter (skips unused languages during content load)
+[*][b]FtsFast[/b] — deferred SQLite transaction batching for FullTextSearch (Civilopedia / Map Search)
+[*][b]StringInternFast[/b] — 64-way sharded open-addressed cache for [code]String::Global::Intern[/code]
+[*][b]SaveFast[/b] — 64-bit/SSE2 RFC 1950/1951 FastDeflate + buffered Zlib streams (cuts autosave hitches & speeds up save loads)
+[*][b]RenderPoolFast[/b] — pre-allocates DX12 transient GPU upload pools and DX11/DX12 [code]UpdateSubresource[/code] staging pools
+[/list]
+
+[b]GameCore Host ([code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]):[/b]
+[list]
+[*][b]GreatWorks[/b] — skips unused per-turn human great-work placement search (AI unchanged)
+[*][b]PlotScan[/b] — O(1) plot-changed check + O(city_plots) [code]CityPlotIndex[/code] inverted index
+[*][b]BuildingYields[/b] — yield-first filter + hoisted replacement table for [code]FindUpdateChange[/code]
+[*][b]EffectsFast[/b] — devirtualized [code]RequirementSets::TestAll/TestAny[/code] + O(M+N) zero-alloc [code]UpdateTrackedSubjects[/code]
+[*][b]PathfinderFast[/b] — O(dirty) node-flag reset + O(log N) [code]ChunkedOpenSet[/code] with bit-identical tie-breaking
+[*][b]CityEvalCache[/b] — lock-free per-job memoization for [code]AI::CityEvaluationJob[/code]
+[*][b]SyncTrackedFast[/b] — lock-free O(1) dirty-field cache for [code]SyncObject TrackedField::Edit/Set[/code]
+[/list]
+
+[b]SQL / Lua Layer (MIT, adapted from bingyang1132/civ6-performance):[/b]
+[list]
+[*]Temporary load-time SQL indexes, [code]LoadSaveMenu_Shared.lua[/code] cache, Harmony in Diversity Lua fix
+[/list]
+
+[h2]Configuration & Troubleshooting[/h2]
+Every module can be toggled independently in [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code].
+Source code, reproducible CI builds, and issue tracker: [url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]
+
+[h2]Credits[/h2]
+[list]
+[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url] by sociometry (Linux/Proton split-proxy fork at [url=https://github.com/amas127/Civ6DllLoader]amas127/Civ6DllLoader[/url])
+[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url] by bingyang1132
+[/list]

@@ -1,0 +1,30 @@
+Third-Party Component Notice: Civ6DllLoader v@LOADER_VERSION@ (Split-Proxy Fork)
+================================================================================
+
+The following three binaries in this mod folder are built from our Linux/Proton-
+hardened fork of Civ6DllLoader:
+
+  Binaries/Win64/GameCore_XP2_Shell_FinalRelease.dll  (first-run thin shell installer)
+    sha256 @SHA256_SHELL@
+  Binaries/Win64/Civ6DllLoader.proxy.dll              (thin KERNEL32-only winmm.dll proxy)
+    sha256 @SHA256_PROXY@
+  Binaries/Win64/Civ6DllLoader.runtime.dll            (Civ6DllLoader runtime)
+    sha256 @SHA256_RUNTIME@
+
+Upstream project: https://github.com/sociometry/Civ6DllLoader
+Fork repository:  https://github.com/amas127/Civ6DllLoader (commit @LOADER_COMMIT@)
+
+How bootstrap works:
+  While Civ6DllLoader is not yet installed in Base/Binaries/Win64Steam/,
+  Data/Civ6OptimizationMax_Config.sql points Gathering Storm's GameCore slot at
+  GameCore_XP2_Shell_FinalRelease.dll once. When a game starts or loads, the shell
+  verifies RCDATA 105 version stamps and atomically installs BOTH:
+    - Civ6DllLoader.runtime.dll -> Base/Binaries/Win64Steam/Civ6DllLoader.runtime.dll
+    - Civ6DllLoader.proxy.dll   -> Base/Binaries/Win64Steam/winmm.dll
+  and triggers a restart. Once installed, the loader hooks LoadDLL to load the
+  official GameCore_XP2_FinalRelease.dll directly, so the shell is never loaded again.
+
+License scope:
+  The MIT license in LICENSE.txt covers civ6-optimization-max and
+  civ6-perf-linux-patch. Civ6DllLoader remains subject to its upstream terms at
+  https://github.com/sociometry/Civ6DllLoader.

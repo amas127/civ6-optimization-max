@@ -1,0 +1,65 @@
+[h1]文明6极致性能优化 (Civ6 Optimization Max)[/h1]
+面向 [b]《文明6：风云变幻》（Steam 1.0.12.74，DX11 与 DX12）[/b] 的一站式原生 + SQL/Lua 性能优化套件，严格保持游戏逻辑等价，原生支持 [b]Windows[/b] 与 [b]Linux / Steam Deck / Proton[/b]。
+
+[b]AffectsSavedGames = 0[/b] — 存档 100% 与原版兼容，不产生任何存档依赖。
+
+[h2]安装方法[/h2]
+[b]Windows（一键自动安装）：[/b]
+[olist]
+[*]订阅本模组。
+[*]进入游戏 [b]额外内容 -> 模组[/b]，启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（如已订阅原版《文明6性能优化》请先停用）。
+[*]新建或读取任意《风云变幻》存档一次：内置薄壳会自动向 [code]Base/Binaries/Win64Steam/[/code] 安装分离式薄代理 [b]Civ6DllLoader[/b]（[code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code]）并提示重启一次。
+[*]重启后确认主菜单右上角出现齿轮图标，且 [b]启用全局插件[/b] 与 [b]启用游戏核心插件[/b] 均已勾选。
+[/olist]
+
+[b]Linux / Steam Deck / Proton（免手动拷贝文件）：[/b]
+[olist]
+[*]订阅本模组。
+[*]在 Steam 右键《文明6》-> [b]属性[/b] -> [b]启动选项[/b]，填入：
+[code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
+（如内核支持 ntsync，推荐使用：[code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code]）
+[*]启动游戏，启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]，并开局或读档一次。内置薄壳会自动从创意工坊目录将分离式薄代理 [code]winmm.dll[/code] 与 [code]Civ6DllLoader.runtime.dll[/code] 安装到位，[b]无需从 GitHub 手动下载或复制任何文件[/b]。
+[*]退出并重新启动游戏一次，确认主菜单右上角出现齿轮图标即可。
+[/olist]
+
+[h2]包含的优化模块[/h2]
+[b]全局宿主（[code]Civ6PerfLinux_Global.dll[/code] — DX11 & DX12）：[/b]
+[list]
+[*][b]SyncFix[/b] — 24 字节开放寻址哈希索引加速 [code]FGameSyncManager[/code]
+[*][b]SaveList[/b] — 64 KiB 存档头预读 + 128 KiB 读档流 LRU 预读
+[*][b]ModQuery[/b] — 合并 [code]Mods.sqlite[/code] 读锁 + 快速工坊路径前缀比对
+[*][b]FastIO[/b] — 256 KiB 存档写缓冲
+[*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] 节流 + CPUID [code]0x1A[/code] 大小核 P 核绑核
+[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA 调优（32 MiB 页缓存、内存临时表、加速临时库写入）
+[*][b]LoadFast[/b] — 按当前显示语言过滤多语言 XML（大幅减少启动与读档解析量）
+[*][b]FtsFast[/b] — FullTextSearch（文明百科/地图搜索）延迟事务批提交
+[*][b]StringInternFast[/b] — 64 分片扁平缓存消除全局字符串表自旋锁竞争
+[*][b]SaveFast[/b] — 64 位/SSE2 FastDeflate 与缓冲 Zlib 流（大幅缩短自动存档卡顿并加速读档）
+[*][b]RenderPoolFast[/b] — 预分配 DX12 瞬态上传池与 DX11/DX12 [code]UpdateSubresource[/code] 缓冲池
+[/list]
+
+[b]游戏核心宿主（[code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]）：[/b]
+[list]
+[*][b]GreatWorks[/b] — 跳过对人类玩家无用的每回合巨作摆放计算（AI 不受影响）
+[*][b]PlotScan[/b] — O(1) 地块变动判断 + O(city_plots) [code]CityPlotIndex[/code] 倒排索引
+[*][b]BuildingYields[/b] — 产出前置过滤 + 外提替换表加速 [code]FindUpdateChange[/code]
+[*][b]EffectsFast[/b] — 去虚化 [code]RequirementSets[/code] + O(M+N) 零分配 [code]UpdateTrackedSubjects[/code]
+[*][b]PathfinderFast[/b] — O(dirty) 节点重置 + O(log N) [code]ChunkedOpenSet[/code]（严格保持寻路等价）
+[*][b]CityEvalCache[/b] — 面向 [code]AI::CityEvaluationJob[/code] 的无锁单任务记忆化缓存
+[*][b]SyncTrackedFast[/b] — 面向 [code]SyncObject TrackedField[/code] 的 O(1) 脏字段缓存
+[/list]
+
+[b]SQL / Lua 层（MIT，改编自 bingyang1132/civ6-performance）：[/b]
+[list]
+[*]加载期临时 SQL 索引、[code]LoadSaveMenu_Shared.lua[/code] 缓存、和而不同 Lua 修复
+[/list]
+
+[h2]配置与开源地址[/h2]
+所有模块均可在 [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code] 中单独开关。
+源码、自动构建与问题反馈：[url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]
+
+[h2]致谢[/h2]
+[list]
+[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url]（sociometry，Linux/Proton 分离式薄代理分支：[url=https://github.com/amas127/Civ6DllLoader]amas127/Civ6DllLoader[/url]）
+[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url]（bingyang1132）
+[/list]

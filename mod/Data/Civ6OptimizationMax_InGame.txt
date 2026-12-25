@@ -1,0 +1,5 @@
+Civ6 Optimization Max: inert in-game ImportFiles marker (nothing reads this file).
+Keeps this AffectsSavedGames=0 mod in the game's active target mod set when starting or
+loading a game so FrontEndActions/Data/Civ6OptimizationMax_Config.sql executes and the
+bundled Civ6DllLoader thin shell can install the split-proxy loader if missing.
+No database, text, UI, or script changes.
