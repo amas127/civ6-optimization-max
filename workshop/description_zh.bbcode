@@ -47,6 +47,7 @@
 [*][b]PathfinderFast[/b] — O(dirty) 节点重置 + O(log N) [code]ChunkedOpenSet[/code]（严格保持寻路等价）
 [*][b]CityEvalCache[/b] — 面向 [code]AI::CityEvaluationJob[/code] 的无锁单任务记忆化缓存
 [*][b]SyncTrackedFast[/b] — 面向 [code]SyncObject TrackedField[/code] 的 O(1) 脏字段缓存
+[*][b]TradePathFast[/b] — 面向 [code]Trade::Pathfinder[/code] 的无锁商路寻路记忆化缓存
 [/list]
 
 [b]SQL / Lua 层（MIT，改编自 bingyang1132/civ6-performance）：[/b]

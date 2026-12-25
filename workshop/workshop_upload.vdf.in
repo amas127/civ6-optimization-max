@@ -3,7 +3,7 @@
 	"appid"		"289070"
 	"publishedfileid"		"@WORKSHOP_ID@"
 	"contentfolder"		"@CONTENT_FOLDER@"
-	"previewfile"		""
+	"previewfile"		"@PREVIEW_FILE@"
 	"visibility"		"0"
 	"title"		"Civ6 Optimization Max"
 	"description"		"All-in-one DX11/DX12 native & SQL/Lua performance suite for Civilization VI (Windows & Linux/Proton) with built-in split-proxy Civ6DllLoader v@LOADER_VERSION@. Faster startup, saves, UI, and late-game AI turns. AffectsSavedGames=0."

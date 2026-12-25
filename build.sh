@@ -20,11 +20,12 @@ cmake -S "${LOADER_DIR}" -B "${BUILD_LOADER}" -G Ninja \
     -DCMAKE_TOOLCHAIN_FILE="${TOOLCHAIN}"
 ninja -C "${BUILD_LOADER}"
 
-echo "==> [2/5] Building civ6-perf-linux-patch (Global + GameCore hosts) for Windows x64"
+echo "==> [2/5] Building civ6-perf-linux-patch (Global + GameCore hosts, release defaults) for Windows x64"
 cmake -S "${PATCH_DIR}" -B "${BUILD_PATCH}" -G Ninja \
     -DCMAKE_TOOLCHAIN_FILE="${TOOLCHAIN}" \
     -DCIV6_LOADER_SDK_DIR="${LOADER_DIR}/common" \
-    -DCIV6_PERF_INCLUDE_LUA_SQL=ON
+    -DCIV6_PERF_INCLUDE_LUA_SQL=ON \
+    -DCIV6_PERF_DEV_BUILD=OFF
 ninja -C "${BUILD_PATCH}"
 
 echo "==> [3/5] Building & running native unit tests for civ6-perf-linux-patch"

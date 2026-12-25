@@ -252,6 +252,15 @@ def main() -> int:
     ET.parse(mod_dir / "UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml")
 
     # 4. Mod manifests, Config.sql, marker, docs, license, third-party notice
+    preview_file = ""
+    for cand in (root / "workshop/preview.jpg", root / "workshop/preview.png"):
+        if cand.is_file():
+            sz = cand.stat().st_size
+            if sz >= 1_000_000:
+                raise RuntimeError(f"Steam Workshop preview image must be < 1 MB: {cand} ({sz:,} bytes)")
+            preview_file = str(cand.resolve())
+            break
+
     subs = {
         "MOD_GUID": MOD_GUID,
         "MOD_VERSION": mod_version,
@@ -264,6 +273,7 @@ def main() -> int:
         "SHA256_RUNTIME": sha256_file(dst_runtime),
         "WORKSHOP_ID": args.workshop_id,
         "CONTENT_FOLDER": str(mod_dir),
+        "PREVIEW_FILE": preview_file,
     }
     render_template(root / "mod/Civ6OptimizationMax.modinfo.in", mod_dir / "Civ6OptimizationMax.modinfo", subs)
     render_template(

@@ -47,6 +47,7 @@ All-in-one, strictly behavior-preserving native + SQL/Lua performance optimizati
 [*][b]PathfinderFast[/b] — O(dirty) node-flag reset + O(log N) [code]ChunkedOpenSet[/code] with bit-identical tie-breaking
 [*][b]CityEvalCache[/b] — lock-free per-job memoization for [code]AI::CityEvaluationJob[/code]
 [*][b]SyncTrackedFast[/b] — lock-free O(1) dirty-field cache for [code]SyncObject TrackedField::Edit/Set[/code]
+[*][b]TradePathFast[/b] — lock-free per-batch/per-search memoization for [code]Trade::Pathfinder[/code] route caching & AI trade
 [/list]
 
 [b]SQL / Lua Layer (MIT, adapted from bingyang1132/civ6-performance):[/b]
