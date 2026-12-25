@@ -39,9 +39,18 @@ Individual modules can be toggled in:
 
 Uninstall
 ---------
-1. Unsubscribe / disable the mod in Additional Content -> Mods.
-2. Optionally remove Base/Binaries/Win64Steam/winmm.dll and
-   Base/Binaries/Win64Steam/Civ6DllLoader.runtime.dll if no other DLL mods need them.
+1. In the Civilization VI main menu, click the gear icon (top-right) ->
+   "Uninstall Loader" -> click again to confirm.
+   This automatically removes both winmm.dll and Civ6DllLoader.runtime.dll
+   from Base/Binaries/Win64Steam/ (deleted immediately on Linux/Proton, or
+   retired to *_Old.dll on Windows) along with symbol caches.
+2. Disable or unsubscribe from Civ6 Optimization Max (and any other mods
+   using Civ6DllLoader), then restart the game.
+3. (Linux/Proton optional) Remove WINEDLLOVERRIDES="winmm=n,b" %command% from
+   Steam Launch Options (leaving it is also safe because n,b falls back to
+   Wine's builtin winmm once winmm.dll is removed).
+   Manual fallback: delete Base/Binaries/Win64Steam/winmm.dll and
+   Base/Binaries/Win64Steam/Civ6DllLoader.runtime.dll directly.
 
 Source & Issue Tracker
 ----------------------

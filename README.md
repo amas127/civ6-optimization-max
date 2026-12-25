@@ -20,6 +20,13 @@ The packaged Workshop mod includes `Binaries/Win64/GameCore_XP2_Shell_FinalRelea
    ```
    → enable **Civ6 Optimization Max** → start or load a Gathering Storm game once → the shell automatically installs the split-proxy `winmm.dll` + `Civ6DllLoader.runtime.dll` straight from Steam Workshop → restart once. No manual downloads or file copying required.
 
+## Uninstallation (Windows & Linux/Proton)
+
+1. Open the main-menu **gear icon** (top-right) → click **Uninstall Loader** → click again to confirm.
+   - This automatically removes both `winmm.dll` and `Civ6DllLoader.runtime.dll` from `Base/Binaries/Win64Steam/` (direct unlink on Linux/Proton; atomic rename to `*_Old.dll` on Windows) plus symbol caches.
+2. Disable or unsubscribe from **Civ6 Optimization Max** (and any other `Civ6DllLoader` mods), then restart Civ 6.
+3. *(Linux/Proton optional)* You can clear `WINEDLLOVERRIDES="winmm=n,b" %command%` from Steam Launch Options — though leaving it is also harmless because `n,b` falls back to Wine's builtin `winmm` once `winmm.dll` is removed.
+
 ## Building from Source (Linux Cross-Compile)
 
 Prerequisites: `clang`, `clang++`, `llvm-readobj`, `llvm-objdump`, `x86_64-w64-mingw32-windres`, MinGW-w64 sysroot (`mingw64-gcc-c++`, `mingw64-winpthreads-static`), `cmake`, `ninja`, `python3`, and host `zlib` headers (for unit tests).

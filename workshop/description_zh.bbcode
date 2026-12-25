@@ -54,6 +54,13 @@
 [*]加载期临时 SQL 索引、[code]LoadSaveMenu_Shared.lua[/code] 缓存、和而不同 Lua 修复
 [/list]
 
+[h2]卸载方法[/h2]
+[olist]
+[*]在游戏主菜单点击右上角 [b]齿轮图标[/b] -> 点击 [b]卸载加载器[/b] -> 再次点击确认。程序会自动清除 [code]Base/Binaries/Win64Steam/[/code] 中的 [code]winmm.dll[/code]、[code]Civ6DllLoader.runtime.dll[/code] 以及符号缓存（Linux/Proton 下直接删除，Windows 下安全改名退役）。
+[*]在模组列表停用或取消订阅 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（否则下次开局会再次安装加载器），然后重启游戏即可。
+[*][i]（Linux/Proton 可选）[/i]可从 Steam 启动选项中移除 [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]（即使保留，[code]n,b[/code] 也会自动回退到 Wine 原生 [code]winmm[/code]，不会影响原版游戏）。
+[/olist]
+
 [h2]配置与开源地址[/h2]
 所有模块均可在 [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code] 中单独开关。
 源码、自动构建与问题反馈：[url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]

@@ -54,6 +54,13 @@ All-in-one, strictly behavior-preserving native + SQL/Lua performance optimizati
 [*]Temporary load-time SQL indexes, [code]LoadSaveMenu_Shared.lua[/code] cache, Harmony in Diversity Lua fix
 [/list]
 
+[h2]Uninstallation[/h2]
+[olist]
+[*]In the Civ 6 main menu, click the [b]gear icon[/b] (top-right) -> click [b]Uninstall Loader[/b] -> click again to confirm. This automatically removes both [code]winmm.dll[/code] and [code]Civ6DllLoader.runtime.dll[/code] (plus symbol caches) from [code]Base/Binaries/Win64Steam/[/code].
+[*]Disable or unsubscribe from [b]Civ6 Optimization Max[/b] (otherwise the next match will reinstall the loader), then restart Civ 6.
+[*][i](Linux/Proton optional)[/i] You can remove [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code] from Steam Launch Options (even if left set, [code]n,b[/code] cleanly falls back to Wine's builtin [code]winmm[/code]).
+[/olist]
+
 [h2]Configuration & Troubleshooting[/h2]
 Every module can be toggled independently in [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code].
 Source code, reproducible CI builds, and issue tracker: [url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]
