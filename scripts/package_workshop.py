@@ -232,12 +232,24 @@ def main() -> int:
         keep_profiler=args.keep_profiler,
     )
 
-    # 3. Optional SQL/Lua layer from civ6-perf-linux-patch
+    # 3. Optional SQL/Lua layer + FrontEnd Optimization Config UI from civ6-perf-linux-patch
     lua_sql = patch_src / "assets/lua_sql"
     shutil.copy2(lua_sql / "SQL/AutoCivPerf_CreateIndexes.sql", mod_dir / "SQL/AutoCivPerf_CreateIndexes.sql")
     shutil.copy2(lua_sql / "SQL/AutoCivPerf_DropIndexes.sql", mod_dir / "SQL/AutoCivPerf_DropIndexes.sql")
     shutil.copy2(lua_sql / "UI/FrontEnd/LoadSaveMenu_Shared.lua", mod_dir / "UI/FrontEnd/LoadSaveMenu_Shared.lua")
     shutil.copy2(lua_sql / "Civ6Performance_LuaFix.lua", mod_dir / "Civ6Performance_LuaFix.lua")
+
+    config_ui_dir = patch_src / "assets/ui/FrontEnd"
+    shutil.copy2(
+        config_ui_dir / "FrontEndUI_Civ6PerfConfig.xml",
+        mod_dir / "UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml",
+    )
+    shutil.copy2(
+        config_ui_dir / "FrontEndUI_Civ6PerfConfig.lua",
+        mod_dir / "UI/FrontEnd/FrontEndUI_Civ6PerfConfig.lua",
+    )
+    # Validate XML well-formedness of the FrontEnd Config UI
+    ET.parse(mod_dir / "UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml")
 
     # 4. Mod manifests, Config.sql, marker, docs, license, third-party notice
     subs = {

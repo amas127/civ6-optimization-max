@@ -54,9 +54,16 @@
       </Properties>
       <File>Data/Civ6OptimizationMax_Config.sql</File>
     </UpdateDatabase>
+    <ImportFiles id="Civ6OptMax_ConfigUI_FrontEnd">
+      <Properties><LoadOrder>20100</LoadOrder></Properties>
+      <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml</File>
+      <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.lua</File>
+    </ImportFiles>
     <ImportFiles id="Civ6OptMax_LoadScreen_FrontEnd" criteria="Civ6OptMax_UpstreamNotInUse">
       <Properties><LoadOrder>20000</LoadOrder></Properties>
-      <File>UI/FrontEnd/LoadSaveMenu_Shared.lua</File>
+      <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml</File>
+    <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.lua</File>
+    <File>UI/FrontEnd/LoadSaveMenu_Shared.lua</File>
     </ImportFiles>
   </FrontEndActions>
   <InGameActions>
@@ -78,7 +85,9 @@
     </UpdateDatabase>
     <ImportFiles id="Civ6OptMax_LoadScreen_InGame" criteria="Civ6OptMax_UpstreamNotInUse">
       <Properties><LoadOrder>20000</LoadOrder></Properties>
-      <File>UI/FrontEnd/LoadSaveMenu_Shared.lua</File>
+      <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml</File>
+    <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.lua</File>
+    <File>UI/FrontEnd/LoadSaveMenu_Shared.lua</File>
     </ImportFiles>
     <AddGameplayScripts id="Civ6OptMax_LuaFix_Gameplay" criteria="Civ6OptMax_UpstreamNotInUse">
       <Properties><LoadOrder>300010</LoadOrder></Properties>
@@ -96,6 +105,8 @@
     <File>Binaries/Win64/Plugins/GameCore/Civ6PerfLinux_GameCore.dll</File>
     <File>SQL/AutoCivPerf_CreateIndexes.sql</File>
     <File>SQL/AutoCivPerf_DropIndexes.sql</File>
+    <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.xml</File>
+    <File>UI/FrontEnd/FrontEndUI_Civ6PerfConfig.lua</File>
     <File>UI/FrontEnd/LoadSaveMenu_Shared.lua</File>
     <File>Civ6Performance_LuaFix.lua</File>
   </Files>

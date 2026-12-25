@@ -20,6 +20,15 @@ The packaged Workshop mod includes `Binaries/Win64/GameCore_XP2_Shell_FinalRelea
    ```
    → enable **Civ6 Optimization Max** → start or load a Gathering Storm game once → the shell automatically installs the split-proxy `winmm.dll` + `Civ6DllLoader.runtime.dll` straight from Steam Workshop → restart once. No manual downloads or file copying required.
 
+## In-Game Optimization Menu UI
+
+In the Civilization VI main menu, click **Optimization Menu** (`性能优化设置`, next to the top-right gear icon) to:
+- Toggle any Global or GameCore module individually,
+- Tune key parameters (`EOSThrottleMs`, `HybridPCoreAffinity`, `CompressionLevel`, `FastDeflate`, `BufferKiB`, `CacheSizeKiB`, `TransientPoolChunks`, `StreamReadAhead`, `Profiler`),
+- Apply quick presets (**Recommended**, **Safe / Minimal**, **Disable All**) or reset to defaults.
+
+Changes are written atomically to `Binaries/Win64/Plugins/Civ6PerfLinux.ini` (preserving comments), and the UI displays a persistent restart reminder until you restart Civilization VI.
+
 ## Uninstallation (Windows & Linux/Proton)
 
 1. Open the main-menu **gear icon** (top-right) → click **Uninstall Loader** → click again to confirm.

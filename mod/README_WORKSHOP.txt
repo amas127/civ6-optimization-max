@@ -34,7 +34,12 @@ Linux / Steam Deck / Proton:
 
 Configuration
 -------------
-Individual modules can be toggled in:
+Click the "Optimization Menu" button in the top-right of the Civilization VI
+main menu (next to the gear icon) to toggle individual modules, tune buffers/
+affinity/compression, or apply presets. After clicking "Save Settings", restart
+Civilization VI completely for changes to take effect.
+
+You can also edit the INI directly:
   Binaries/Win64/Plugins/Civ6PerfLinux.ini
 
 Uninstall
