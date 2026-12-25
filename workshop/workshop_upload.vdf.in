@@ -1,11 +1,11 @@
+// Content-only SteamCMD manifest fallback.
+// For full publishing (including preview images, tags, and localized BBCode descriptions),
+// use scripts/publish_workshop.py (Creator AppID 404350 -> Consumer AppID 289070), because
+// Civ 6 AppID 289070 has 0 bytes of Steam Cloud quota and SteamCMD rejects preview uploads.
 "workshopitem"
 {
 	"appid"		"289070"
 	"publishedfileid"		"@WORKSHOP_ID@"
 	"contentfolder"		"@CONTENT_FOLDER@"
-	"previewfile"		"@PREVIEW_FILE@"
-	"visibility"		"0"
-	"title"		"Civ6 Optimization Max"
-	"description"		"All-in-one DX11/DX12 native & SQL/Lua performance suite for Civilization VI (Windows & Linux/Proton) with built-in split-proxy Civ6DllLoader v@LOADER_VERSION@. Faster startup, saves, UI, and late-game AI turns. AffectsSavedGames=0."
 	"changenote"		"v@MOD_VERSION@ (Civ6DllLoader v@LOADER_VERSION@ @LOADER_COMMIT@, civ6-perf-linux-patch @PATCH_COMMIT@)"
 }

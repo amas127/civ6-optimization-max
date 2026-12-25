@@ -16,6 +16,7 @@ import zipfile
 
 MOD_GUID = "f4b8c3e2-9a5d-4e71-b824-6d1c3e9a5b70"
 MOD_DIR_NAME = "Civ6OptimizationMax"
+DEFAULT_WORKSHOP_ID = "3862755754"
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -162,7 +163,12 @@ def main() -> int:
     ap.add_argument("--build-patch", type=pathlib.Path, default=None)
     ap.add_argument("--dist", type=pathlib.Path, default=None)
     ap.add_argument("--version", type=str, default=None)
-    ap.add_argument("--workshop-id", type=str, default="0", help="Published Steam Workshop item ID (0 for first upload)")
+    ap.add_argument(
+        "--workshop-id",
+        type=str,
+        default=DEFAULT_WORKSHOP_ID,
+        help=f"Published Steam Workshop item ID (default: {DEFAULT_WORKSHOP_ID}; 0 for first upload)",
+    )
     ap.add_argument("--keep-profiler", action="store_true", help="Do not force [Profiler] Enable=0 in release INI")
     args = ap.parse_args()
 

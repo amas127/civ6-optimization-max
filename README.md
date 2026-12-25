@@ -1,6 +1,6 @@
 # Civ6 Optimization Max
 
-Steam Workshop packaging and release repository for **Civ6 Optimization Max** — an all-in-one, behavior-preserving native + SQL/Lua performance optimization suite for **Sid Meier's Civilization VI** (Steam 1.0.12.74, Gathering Storm, DX11 & DX12) on **Windows** and **Linux / Steam Deck / Proton**.
+Steam Workshop packaging and release repository for **Civ6 Optimization Max** ([Steam Workshop #3862755754](https://steamcommunity.com/sharedfiles/filedetails/?id=3862755754)) — an all-in-one, behavior-preserving native + SQL/Lua performance optimization suite for **Sid Meier's Civilization VI** (Steam 1.0.12.74, Gathering Storm, DX11 & DX12) on **Windows** and **Linux / Steam Deck / Proton**.
 
 ## Repository Structure
 
@@ -59,16 +59,36 @@ cd civ6-optimization-max
 
 ## Publishing to Steam Workshop
 
-### Via SteamCMD
-1. Build the Workshop folder (`./build.sh`, optionally passing `--workshop-id <PUBLISHED_FILE_ID>` for updates).
-2. Add a preview image (`preview.jpg` or `preview.png`) and set `"previewfile"` in `dist/workshop_upload.vdf` (or copy it to `workshop/upload.local.vdf`).
-3. Upload:
-   ```bash
-   steamcmd +login <STEAM_USER> +workshop_build_item "$(pwd)/dist/workshop_upload.vdf" +quit
-   ```
-4. Paste `workshop/description_en.bbcode` / `workshop/description_zh.bbcode` into the Steam Workshop item page.
+Official Workshop item: **https://steamcommunity.com/sharedfiles/filedetails/?id=3862755754**
 
-### Via Civ 6 Development Tools (ModBuddy)
+### Via `scripts/publish_workshop.py` (Recommended on Linux)
+Civilization VI (`289070`) has **0 bytes** of Steam Cloud quota, whereas Civ 6 Development Tools (`404350`) has **1 GB** of Cloud quota. Standard Civ 6 Workshop mods must therefore be created and updated with `creator_app_id = 404350` → `consumer_app_id = 289070`. `scripts/publish_workshop.py` calls Steamworks' Flat C `ISteamUGC` API directly through your running, logged-in Steam desktop client (supporting content, preview images, tags, and localized BBCode descriptions without kicking your desktop session offline).
+
+1. Build & stage the Workshop folder (`./build.sh`).
+2. Make sure the **Steam desktop client** is running and logged in (do not run `steamcmd` concurrently on the same account).
+3. Push a new release update to Workshop item `3862755754`:
+   ```bash
+   python3 scripts/publish_workshop.py \
+     --content-folder dist/Civ6OptimizationMax \
+     --changenote "v$(cat VERSION)"
+   ```
+   Optional metadata updates (add `--dry-run` to preview without calling Steam):
+   - Update preview image: `--preview workshop/preview.jpg`
+   - Update tags: `--tags "Utility,UI,Expansion: Gathering Storm"`
+   - Update English / Simplified Chinese descriptions:
+     ```bash
+     python3 scripts/publish_workshop.py --language english --description-file workshop/description_en.bbcode --changenote "Update EN description"
+     python3 scripts/publish_workshop.py --language schinese --title "文明6极致性能优化 (Civ6 Optimization Max)" --description-file workshop/description_zh.bbcode --changenote "Add ZH description"
+     ```
+   - Create a brand-new item (private): pass `--create --visibility 2` along with `--title`, `--description-file`, `--content-folder`, and `--preview`.
+
+### Via SteamCMD (Content-only fallback)
+SteamCMD only accepts a single `appid`, so it **cannot** upload preview images for Civ 6 (`289070`). Use `dist/workshop_upload.vdf` (rendered without `previewfile` or `description` so it won't fail or overwrite the BBCode page) only for content-only updates to an existing `404350`-created item:
+```bash
+steamcmd +login <STEAM_USER> +workshop_build_item "$(pwd)/dist/workshop_upload.vdf" +quit
+```
+
+### Via Civ 6 Development Tools (Windows / ModBuddy)
 Point a Workshop upload at `dist/Civ6OptimizationMax/`, which already contains `Civ6OptimizationMax.modinfo` and all referenced `<Files>`.
 
 ## License & Attribution
