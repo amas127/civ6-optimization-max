@@ -46,12 +46,13 @@ cd civ6-optimization-max
 ./build.sh
 ```
 
-`./build.sh` runs all 5 stages:
-1. Cross-compiles `Civ6DllLoader` (`winmm.dll`, `Civ6DllLoader.runtime.dll`, `GameCore_XP2_Shell_FinalRelease.dll`).
-2. Cross-compiles `civ6-perf-linux-patch` (`Civ6PerfLinux_Global.dll`, `Civ6PerfLinux_GameCore.dll`).
-3. Builds and executes all native `ctest` unit & parity suites for `civ6-perf-linux-patch`.
-4. Runs `Civ6DllLoader/tests/verify_arch.py` (SEH, thin proxy, synchronous entry trampoline, UI isolation, split-proxy bootstrap checks).
-5. Runs `scripts/package_workshop.py` to emit:
+`./build.sh` runs all 6 stages:
+1. Cross-compiles `Civ6DllLoader` (`winmm.dll`, `Civ6DllLoader.runtime.dll`, `GameCore_XP2_Shell_FinalRelease.dll`), compiling AsmJit and MinHook from source.
+2. Builds native Linux `Civ6DllLoader` CLI tools (`buildcalc`, `hash_selfcheck`, `lzma_selftest`).
+3. Cross-compiles `civ6-perf-linux-patch` (`Civ6PerfLinux_Global.dll`, `Civ6PerfLinux_GameCore.dll`).
+4. Builds and executes all native `ctest` unit & parity suites for `civ6-perf-linux-patch`.
+5. Runs `Civ6DllLoader/tests/verify_arch.py` (SEH, thin proxy, synchronous entry trampoline, UI isolation, split-proxy bootstrap, native CLI tool & `rva_to_symbol.py` smoke tests).
+6. Runs `scripts/package_workshop.py` to emit:
    - `dist/Civ6OptimizationMax/` — ready-to-upload Steam Workshop mod directory (with release `Civ6PerfLinux.ini` setting `[Profiler] Enable=0`, validated `.modinfo`, `THIRD_PARTY_Civ6DllLoader.txt`, and `SHA256SUMS.txt`)
    - `dist/Civ6OptimizationMax-v<VERSION>.zip` — manual-install / GitHub Release archive
    - `dist/Civ6DllLoader-split-proxy-v<LOADER_VERSION>.zip` — standalone split-proxy loader archive
