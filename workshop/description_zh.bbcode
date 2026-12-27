@@ -30,7 +30,7 @@
 [*][b]ModQuery[/b] — 合并 [code]Mods.sqlite[/code] 读锁 + 快速工坊路径前缀比对
 [*][b]FastIO[/b] — 256 KiB 存档写缓冲
 [*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] 节流 + CPUID [code]0x1A[/code] 大小核 P 核绑核
-[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA 调优（32 MiB 页缓存、内存临时表、加速临时库写入）
+[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA 调优（32 MiB 页缓存、32 MiB 只读 mmap、内存临时表、加速临时库写入）
 [*][b]LoadFast[/b] — 按当前显示语言过滤多语言 XML（大幅减少启动与读档解析量）
 [*][b]FtsFast[/b] — FullTextSearch（文明百科/地图搜索）延迟事务批提交
 [*][b]StringInternFast[/b] — 64 分片扁平缓存消除全局字符串表自旋锁竞争
@@ -40,14 +40,19 @@
 
 [b]游戏核心宿主（[code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]）：[/b]
 [list]
-[*][b]GreatWorks[/b] — 跳过对人类玩家无用的每回合巨作摆放计算（AI 不受影响）
+[*][b]GreatWorks[/b] — 跳过对人类玩家无用的每回合巨作摆放计算，并用零分配精确 DP 加速 AI 巨作背包求解
 [*][b]PlotScan[/b] — O(1) 地块变动判断 + O(city_plots) [code]CityPlotIndex[/code] 倒排索引
 [*][b]BuildingYields[/b] — 产出前置过滤 + 外提替换表加速 [code]FindUpdateChange[/code]
 [*][b]EffectsFast[/b] — 去虚化 [code]RequirementSets[/code] + O(M+N) 零分配 [code]UpdateTrackedSubjects[/code]
-[*][b]PathfinderFast[/b] — O(dirty) 节点重置 + O(log N) [code]ChunkedOpenSet[/code]（严格保持寻路等价）
-[*][b]CityEvalCache[/b] — 面向 [code]AI::CityEvaluationJob[/code] 的无锁单任务记忆化缓存
+[*][b]PathfinderFast[/b] — O(dirty) 节点重置、O(log N) [code]ChunkedOpenSet[/code]（严格保持寻路等价）、单次寻路控制区缓存与 O(1) 传送门判断
+[*][b]DefFindFast[/b] — 面向 [code]DefinitionCollection::Find[/code] 慢路径的无锁 O(1) 扁平哈希表
+[*][b]ImprovementTableFast[/b] — 预索引改良设施合法地形与地貌 O(1) 规则表
+[*][b]RulesTableFast[/b] — 预索引娱乐宜居度、O(1) 排除相邻加成表、外提单位战斗分析与单遍维护费统计
+[*][b]CityEvalCache[/b] — 紧凑 L2 级无锁记忆化缓存，覆盖 [code]AI::CityEvaluationJob[/code] 与 [code]RegionEvaluator[/code]（15 项纯查询，含产出权重、区域产能成本、住房、忠诚度与坐城选址扫描）
 [*][b]SyncTrackedFast[/b] — 面向 [code]SyncObject TrackedField[/code] 的 O(1) 脏字段缓存
-[*][b]TradePathFast[/b] — 面向 [code]Trade::Pathfinder[/code] 的无锁商路寻路记忆化缓存
+[*][b]TradePathFast[/b] — 面向 [code]Trade::Pathfinder[/code] 的直接索引扁平边表与商路寻路缓存
+[*][b]CoreLookupFast[/b] — O(1) 沿海低地洪水实时索引、O(1) 科技/市政节点索引、[code]HasTech[/code] 快速短路与无锁玩家配置缓存
+[*][b]WorldCongressFix[/b] — 防护风云变幻世界议会空目标/无效投票空指针崩溃（正常投票零开销）
 [/list]
 
 [b]SQL / Lua 层（MIT，改编自 bingyang1132/civ6-performance）：[/b]

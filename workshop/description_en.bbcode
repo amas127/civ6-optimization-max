@@ -30,7 +30,7 @@ All-in-one, strictly behavior-preserving native + SQL/Lua performance optimizati
 [*][b]ModQuery[/b] — single shared [code]Mods.sqlite[/code] lock per UI burst + fast Workshop path compare
 [*][b]FastIO[/b] — 256 KiB write-behind buffer scoped to save writes
 [*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] throttler + CPUID [code]0x1A[/code] hybrid P-core TBB pinning
-[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA tuning (32 MiB cache, RAM temp store, fast ephemeral cache dumps)
+[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA tuning (32 MiB cache, 32 MiB read-only mmap, RAM temp store, fast ephemeral cache dumps)
 [*][b]LoadFast[/b] — active-language [code]<LocalizedText>[/code] XML filter (skips unused languages during content load)
 [*][b]FtsFast[/b] — deferred SQLite transaction batching for FullTextSearch (Civilopedia / Map Search)
 [*][b]StringInternFast[/b] — 64-way sharded open-addressed cache for [code]String::Global::Intern[/code]
@@ -40,14 +40,19 @@ All-in-one, strictly behavior-preserving native + SQL/Lua performance optimizati
 
 [b]GameCore Host ([code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]):[/b]
 [list]
-[*][b]GreatWorks[/b] — skips unused per-turn human great-work placement search (AI unchanged)
+[*][b]GreatWorks[/b] — skips unused human great-work placement search + zero-alloc exact DP replacing AI knapsack heap churn
 [*][b]PlotScan[/b] — O(1) plot-changed check + O(city_plots) [code]CityPlotIndex[/code] inverted index
 [*][b]BuildingYields[/b] — yield-first filter + hoisted replacement table for [code]FindUpdateChange[/code]
 [*][b]EffectsFast[/b] — devirtualized [code]RequirementSets::TestAll/TestAny[/code] + O(M+N) zero-alloc [code]UpdateTrackedSubjects[/code]
-[*][b]PathfinderFast[/b] — O(dirty) node-flag reset + O(log N) [code]ChunkedOpenSet[/code] with bit-identical tie-breaking
-[*][b]CityEvalCache[/b] — lock-free per-job memoization for [code]AI::CityEvaluationJob[/code]
+[*][b]PathfinderFast[/b] — O(dirty) node-flag reset, O(log N) [code]ChunkedOpenSet[/code] (bit-identical tie-breaking), per-search ZOC cache & O(1) portal check
+[*][b]DefFindFast[/b] — lock-free O(1) flat hash table for [code]DefinitionCollection::Find[/code] slow path
+[*][b]ImprovementTableFast[/b] — pre-indexed O(1) tables for [code]Improvement_ValidTerrains[/code] & [code]Improvement_ValidFeatures[/code]
+[*][b]RulesTableFast[/b] — pre-indexed entertainment amenities, O(1) [code]ExcludedAdjacencies[/code], hoisted [code]UnitCombatAnalyzer[/code] & 1-pass unit maintenance
+[*][b]CityEvalCache[/b] — compact L2-resident per-job memoization for [code]AI::CityEvaluationJob[/code] & [code]RegionEvaluator[/code] (15 pure queries including [code]YieldBonus[/code], [code]GetDistrictProductionCost[/code], [code]GetHousing[/code], Loyalty & SettleScan)
 [*][b]SyncTrackedFast[/b] — lock-free O(1) dirty-field cache for [code]SyncObject TrackedField::Edit/Set[/code]
-[*][b]TradePathFast[/b] — lock-free per-batch/per-search memoization for [code]Trade::Pathfinder[/code] route caching & AI trade
+[*][b]TradePathFast[/b] — direct-indexed flat edge arrays & per-batch memoization for [code]Trade::Pathfinder[/code]
+[*][b]CoreLookupFast[/b] — O(1) [code]CoastalLowland::IsFlooded[/code] index, O(1) [code]TechNode[/code] index, fast-false [code]HasTech[/code] & per-turn [code]PlayerConfig[/code] ID cache
+[*][b]WorldCongressFix[/b] — null/empty-vector crash guards for Gathering Storm World Congress resolution processing (zero overhead on valid votes)
 [/list]
 
 [b]SQL / Lua Layer (MIT, adapted from bingyang1132/civ6-performance):[/b]
