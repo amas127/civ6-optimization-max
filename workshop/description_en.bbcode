@@ -1,79 +1,70 @@
 [h1]Civ6 Optimization Max[/h1]
-All-in-one, strictly behavior-preserving native + SQL/Lua performance optimization suite for [b]Sid Meier's Civilization VI (Gathering Storm, Steam 1.0.12.74, DX11 & DX12)[/b] on both [b]Windows[/b] and [b]Linux / Steam Deck / Proton[/b].
+An all-in-one, strictly behavior-preserving performance optimization suite for [b]Sid Meier's Civilization VI: Gathering Storm[/b] (Steam 1.0.12.74, DX11 & DX12), supporting both [b]Windows[/b] and [b]Linux / Steam Deck / Proton[/b].
 
-[b]AffectsSavedGames = 0[/b] — saves remain 100% vanilla-compatible and never depend on this mod.
+[b]100% Save-Game Safe:[/b] [i]AffectsSavedGames = 0[/i] — your saves stay completely vanilla-compatible and never depend on this mod.
+
+[hr][/hr]
+
+[h2]What It Improves[/h2]
+All 24 native optimization modules (11 Global + 13 GameCore) preserve exact vanilla gameplay logic and can be toggled individually in-game:
+
+[list]
+[*][b]Faster Late-Game AI Turns[/b] — speeds up unit pathfinding, trade-route routing, AI city and settling evaluation, great-work planning, modifier and effect checks, plot and building yield scans, and core tech, flood, and rules lookups.
+[*][b]Faster Startup, Loading & Mod Menu[/b] — skips unused languages when loading game text, tunes SQLite caching and memory-mapped reads, batches Civilopedia and Map Search indexing, reduces Mod Manager freezes, and speeds up global string lookups.
+[*][b]Faster Autosaves & Save Loading[/b] — accelerates save compression with SSE2 FastDeflate and buffered I/O, cutting end-of-turn autosave hitches and making the Load Game list open much faster.
+[*][b]Smoother Frame Pacing & Stability[/b] — pre-allocates DX11/DX12 GPU upload pools to reduce hitches, throttles unnecessary background Epic Online Services ticks, pins worker threads to P-cores on modern hybrid CPUs, speeds up game-state sync tracking, and guards against Gathering Storm World Congress empty-vote crashes.
+[*][b]SQL & Lua Optimizations[/b] — adds load-time database indexes, caches the Save/Load menu UI, and includes a Lua compatibility fix for [i]Harmony in Diversity[/i].
+[/list]
+
+[hr][/hr]
 
 [h2]Installation[/h2]
-[b]Windows (1-click):[/b]
+
+[b]Windows (Automatic 1-Click Setup)[/b]
 [olist]
 [*]Subscribe to this mod.
-[*]Open [b]Additional Content -> Mods[/b] and enable [b]Civ6 Optimization Max[/b] (disable [i]Civ6 Performance (Full/Compatible)[/i] if previously installed).
-[*]Start or load any Gathering Storm game once — the bundled thin shell automatically installs our split-proxy [b]Civ6DllLoader[/b] ([code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code]) into [code]Base/Binaries/Win64Steam/[/code] and restarts the game once.
-[*]Confirm the gear icon appears in the top-right corner of the main menu with both [b]Enable Global Plugins[/b] and [b]Enable GameCore Plugins[/b] checked.
+[*]In Civ 6, open [b]Additional Content -> Mods[/b] and enable [b]Civ6 Optimization Max[/b] (if you previously used [i]Civ6 Performance (Full/Compatible)[/i], disable it first).
+[*]Start or load any Gathering Storm match once. The bundled installer automatically places the split-proxy [b]Civ6DllLoader[/b] (winmm.dll and Civ6DllLoader.runtime.dll) into your game's [i]Base/Binaries/Win64Steam/[/i] folder and prompts you to restart once.
+[*]After restarting, confirm the [b]gear icon[/b] appears in the top-right corner of the main menu with both [b]Enable Global Plugins[/b] and [b]Enable GameCore Plugins[/b] checked.
 [/olist]
 
-[b]Linux / Steam Deck / Proton:[/b]
+[b]Linux / Steam Deck / Proton (No Manual File Copying)[/b]
 [olist]
 [*]Subscribe to this mod.
-[*]In Steam -> Right-click [b]Sid Meier's Civilization VI[/b] -> [b]Properties[/b] -> [b]Launch Options[/b], paste:
+[*]In Steam, right-click [b]Sid Meier's Civilization VI[/b] -> [b]Properties[/b] -> [b]Launch Options[/b] and paste:
 [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
-(Optional on kernels with ntsync: [code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code])
-[*]Launch Civ 6, enable [b]Civ6 Optimization Max[/b] in [b]Additional Content -> Mods[/b], and start or load any Gathering Storm game once. The bundled thin shell automatically installs the split-proxy [code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code] straight from Workshop — [b]no manual file copying needed[/b].
-[*]Restart Civ 6 once and confirm the gear icon appears in the top-right of the main menu.
+If your Linux kernel supports ntsync, you can use this instead:
+[code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
+[*]Launch Civ 6, enable [b]Civ6 Optimization Max[/b] in [b]Additional Content -> Mods[/b], and start or load any Gathering Storm match once. The bundled installer sets up the loader automatically straight from Workshop — [b]no manual file copying required[/b].
+[*]Restart Civ 6 once and confirm the [b]gear icon[/b] appears in the top-right corner of the main menu.
 [/olist]
 
-[h2]What's Included[/h2]
-[b]Global Host ([code]Civ6PerfLinux_Global.dll[/code] — DX11 & DX12):[/b]
+[hr][/hr]
+
+[h2]Settings & Troubleshooting[/h2]
+Click [b]Optimization Menu[/b] in the top-right corner of the main menu (next to the gear icon) to switch presets, toggle any Global or GameCore module, or adjust advanced options such as EOS throttling, hybrid P-core pinning, save compression level, and cache sizes. Click [b]Save Settings[/b] and fully restart Civilization VI for changes to take effect.
+
+If you prefer editing settings by hand, the shared config file [i]Civ6PerfLinux.ini[/i] (used on both Windows and Linux) is located inside this mod's Workshop folder at [i]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/i].
+
 [list]
-[*][b]SyncFix[/b] — O(1) 24-byte open-addressed [code]FlatKeyMap[/code] for [code]FGameSyncManager[/code]
-[*][b]SaveList[/b] — 64 KiB save-header read-ahead + scoped 128 KiB LRU read-ahead for [code].Civ6Save[/code] loading
-[*][b]ModQuery[/b] — single shared [code]Mods.sqlite[/code] lock per UI burst + fast Workshop path compare
-[*][b]FastIO[/b] — 256 KiB write-behind buffer scoped to save writes
-[*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] throttler + CPUID [code]0x1A[/code] hybrid P-core TBB pinning
-[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA tuning (32 MiB cache, 32 MiB read-only mmap, RAM temp store, fast ephemeral cache dumps)
-[*][b]LoadFast[/b] — active-language [code]<LocalizedText>[/code] XML filter (skips unused languages during content load)
-[*][b]FtsFast[/b] — deferred SQLite transaction batching for FullTextSearch (Civilopedia / Map Search)
-[*][b]StringInternFast[/b] — 64-way sharded open-addressed cache for [code]String::Global::Intern[/code]
-[*][b]SaveFast[/b] — 64-bit/SSE2 RFC 1950/1951 FastDeflate + buffered Zlib streams (cuts autosave hitches & speeds up save loads)
-[*][b]RenderPoolFast[/b] — pre-allocates DX12 transient GPU upload pools and DX11/DX12 [code]UpdateSubresource[/code] staging pools
+[*][b]Troubleshooting:[/b] If you suspect a conflict with another native mod, open [b]Optimization Menu[/b] to disable individual modules or test with a conservative preset, then restart the game.
+[*][b]Source Code, CI Builds & Issue Tracker:[/b] [url=https://github.com/amas127/civ6-optimization-max]GitHub Repository[/url]
 [/list]
 
-[b]GameCore Host ([code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]):[/b]
-[list]
-[*][b]GreatWorks[/b] — skips unused human great-work placement search + zero-alloc exact DP replacing AI knapsack heap churn
-[*][b]PlotScan[/b] — O(1) plot-changed check + O(city_plots) [code]CityPlotIndex[/code] inverted index
-[*][b]BuildingYields[/b] — yield-first filter + hoisted replacement table for [code]FindUpdateChange[/code]
-[*][b]EffectsFast[/b] — devirtualized [code]RequirementSets::TestAll/TestAny[/code] + O(M+N) zero-alloc [code]UpdateTrackedSubjects[/code]
-[*][b]PathfinderFast[/b] — O(dirty) node-flag reset, O(log N) [code]ChunkedOpenSet[/code] (bit-identical tie-breaking), per-search ZOC cache & O(1) portal check
-[*][b]DefFindFast[/b] — lock-free O(1) flat hash table for [code]DefinitionCollection::Find[/code] slow path
-[*][b]ImprovementTableFast[/b] — pre-indexed O(1) tables for [code]Improvement_ValidTerrains[/code] & [code]Improvement_ValidFeatures[/code]
-[*][b]RulesTableFast[/b] — pre-indexed entertainment amenities, O(1) [code]ExcludedAdjacencies[/code], hoisted [code]UnitCombatAnalyzer[/code] & 1-pass unit maintenance
-[*][b]CityEvalCache[/b] — compact L2-resident per-job memoization for [code]AI::CityEvaluationJob[/code] & [code]RegionEvaluator[/code] (15 pure queries including [code]YieldBonus[/code], [code]GetDistrictProductionCost[/code], [code]GetHousing[/code], Loyalty & SettleScan)
-[*][b]SyncTrackedFast[/b] — lock-free O(1) dirty-field cache for [code]SyncObject TrackedField::Edit/Set[/code]
-[*][b]TradePathFast[/b] — direct-indexed flat edge arrays & per-batch memoization for [code]Trade::Pathfinder[/code]
-[*][b]CoreLookupFast[/b] — O(1) [code]CoastalLowland::IsFlooded[/code] index, O(1) [code]TechNode[/code] index, fast-false [code]HasTech[/code] & per-turn [code]PlayerConfig[/code] ID cache
-[*][b]WorldCongressFix[/b] — null/empty-vector crash guards for Gathering Storm World Congress resolution processing (zero overhead on valid votes)
-[/list]
-
-[b]SQL / Lua Layer (MIT, adapted from bingyang1132/civ6-performance):[/b]
-[list]
-[*]Temporary load-time SQL indexes, [code]LoadSaveMenu_Shared.lua[/code] cache, Harmony in Diversity Lua fix
-[/list]
+[hr][/hr]
 
 [h2]Uninstallation[/h2]
 [olist]
-[*]In the Civ 6 main menu, click the [b]gear icon[/b] (top-right) -> click [b]Uninstall Loader[/b] -> click again to confirm. This automatically removes both [code]winmm.dll[/code] and [code]Civ6DllLoader.runtime.dll[/code] (plus symbol caches) from [code]Base/Binaries/Win64Steam/[/code].
-[*]Disable or unsubscribe from [b]Civ6 Optimization Max[/b] (otherwise the next match will reinstall the loader), then restart Civ 6.
-[*][i](Linux/Proton optional)[/i] You can remove [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code] from Steam Launch Options (even if left set, [code]n,b[/code] cleanly falls back to Wine's builtin [code]winmm[/code]).
+[*]In the Civ 6 main menu, click the [b]gear icon[/b] in the top-right corner -> click [b]Uninstall Loader[/b] -> click again to confirm. This removes winmm.dll, Civ6DllLoader.runtime.dll, and symbol caches from your game's [i]Base/Binaries/Win64Steam/[/i] folder.
+[*]Disable or unsubscribe from [b]Civ6 Optimization Max[/b] so the next match does not reinstall the loader, then restart Civ 6.
+[*][i]Linux / Proton (optional):[/i] You may remove the launch option from Steam Properties, though leaving "winmm=n,b" set safely falls back to Wine's built-in winmm once the loader is uninstalled.
 [/olist]
 
-[h2]Configuration & Troubleshooting[/h2]
-Click [b]Optimization Menu[/b] in the top-right corner of the main menu (next to the gear icon) to toggle any Global/GameCore module, tune parameters (EOS throttle, hybrid P-core affinity, compression level, buffer/cache sizes), or switch presets. After clicking [b]Save Settings[/b], restart Civilization VI completely for your changes to take effect.
-You can also edit [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code] directly.
-Source code, reproducible CI builds, and issue tracker: [url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]
+[hr][/hr]
 
 [h2]Credits[/h2]
 [list]
-[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url] by sociometry (Linux/Proton split-proxy fork at [url=https://github.com/amas127/Civ6DllLoader]amas127/Civ6DllLoader[/url])
-[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url] by bingyang1132
+[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url] — original DLL loader by sociometry
+[*][url=https://github.com/amas127/Civ6DllLoader]Civ6DllLoader Split-Proxy Fork[/url] — Linux / Proton compatible fork used by this mod
+[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url] — SQL & Lua optimizations by bingyang1132
 [/list]

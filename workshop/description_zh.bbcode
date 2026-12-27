@@ -1,79 +1,70 @@
 [h1]文明6极致性能优化 (Civ6 Optimization Max)[/h1]
-面向 [b]《文明6：风云变幻》（Steam 1.0.12.74，DX11 与 DX12）[/b] 的一站式原生 + SQL/Lua 性能优化套件，严格保持游戏逻辑等价，原生支持 [b]Windows[/b] 与 [b]Linux / Steam Deck / Proton[/b]。
+面向 [b]《文明6：风云变幻》[/b]（Steam 1.0.12.74，DX11 与 DX12）的一站式性能优化套件，严格保持原版游戏逻辑完全一致，原生支持 [b]Windows[/b] 与 [b]Linux / Steam Deck / Proton[/b]。
 
-[b]AffectsSavedGames = 0[/b] — 存档 100% 与原版兼容，不产生任何存档依赖。
+[b]100% 存档兼容：[/b][i]AffectsSavedGames = 0[/i] —— 不会产生任何存档依赖，随时可安全启用或关闭。
+
+[hr][/hr]
+
+[h2]主要优化内容[/h2]
+本套件内置 24 个原生优化模块（11 个全局模块 + 13 个游戏核心模块），全部支持在游戏内按需单独开关：
+
+[list]
+[*][b]大幅缩短中后期过回合时间[/b] —— 全面加速单位寻路、商路规划、AI 城市与坐城评估、巨作摆放计算、效果与修正器判定、地块与建筑产出扫描，以及科技、洪水与核心规则查询。
+[*][b]加快启动、读档与模组管理速度[/b] —— 启动时自动跳过非当前语言文本，优化 SQLite 缓存与内存映射读取，批量提交文明百科与地图搜索索引，缓解模组列表卡顿并加速全局字符串查询。
+[*][b]减少自动存档卡顿，秒开读档列表[/b] —— 采用 SSE2 加速的 FastDeflate 压缩算法与缓冲读写机制，显著缩短回合末自动存档停顿，并大幅加快读档界面与存档加载速度。
+[*][b]更稳定的帧时间与崩溃防护[/b] —— 预分配 DX11/DX12 渲染上传缓冲池以减少画面卡顿，节流多余的 Epic 在线服务后台轮询，在现代大小核处理器上自动将工作线程绑定至性能核（P 核），并防护《风云变幻》世界议会空目标投票导致的闪退。
+[*][b]SQL 与 Lua 层优化[/b] —— 加入加载期临时数据库索引、存档界面缓存，并内置《和而不同》模组的 Lua 兼容修复。
+[/list]
+
+[hr][/hr]
 
 [h2]安装方法[/h2]
-[b]Windows（一键自动安装）：[/b]
+
+[b]Windows（一键自动安装）[/b]
 [olist]
 [*]订阅本模组。
-[*]进入游戏 [b]额外内容 -> 模组[/b]，启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（如已订阅原版《文明6性能优化》请先停用）。
-[*]新建或读取任意《风云变幻》存档一次：内置薄壳会自动向 [code]Base/Binaries/Win64Steam/[/code] 安装分离式薄代理 [b]Civ6DllLoader[/b]（[code]winmm.dll[/code] + [code]Civ6DllLoader.runtime.dll[/code]）并提示重启一次。
-[*]重启后确认主菜单右上角出现齿轮图标，且 [b]启用全局插件[/b] 与 [b]启用游戏核心插件[/b] 均已勾选。
+[*]进入游戏 [b]额外内容 -> 模组[/b]，启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（如果之前订阅过原版《文明6性能优化》或 Civ6 Performance，请先停用）。
+[*]新建或读取任意《风云变幻》存档一次。内置安装壳会自动向游戏目录 [i]Base/Binaries/Win64Steam/[/i] 部署分离式加载器 [b]Civ6DllLoader[/b]（winmm.dll 与 Civ6DllLoader.runtime.dll），并提示重启游戏一次。
+[*]重启后确认主菜单右上角出现 [b]齿轮图标[/b]，且 [b]启用全局插件[/b] 与 [b]启用游戏核心插件[/b] 均已勾选即可。
 [/olist]
 
-[b]Linux / Steam Deck / Proton（免手动拷贝文件）：[/b]
+[b]Linux / Steam Deck / Proton（免手动复制文件）[/b]
 [olist]
 [*]订阅本模组。
-[*]在 Steam 右键《文明6》-> [b]属性[/b] -> [b]启动选项[/b]，填入：
+[*]在 Steam 中右键《文明6》-> [b]属性[/b] -> [b]启动选项[/b]，填入：
 [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
-（如内核支持 ntsync，推荐使用：[code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code]）
-[*]启动游戏，启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]，并开局或读档一次。内置薄壳会自动从创意工坊目录将分离式薄代理 [code]winmm.dll[/code] 与 [code]Civ6DllLoader.runtime.dll[/code] 安装到位，[b]无需从 GitHub 手动下载或复制任何文件[/b]。
-[*]退出并重新启动游戏一次，确认主菜单右上角出现齿轮图标即可。
+如果您的 Linux 内核已启用 ntsync，推荐使用：
+[code]PROTON_USE_NTSYNC=1 WINEDLLOVERRIDES="winmm=n,b" %command%[/code]
+[*]启动游戏并启用 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]，然后新建或读取任意《风云变幻》存档一次。内置安装壳会直接从创意工坊自动部署加载器，[b]全程无需手动下载或复制文件[/b]。
+[*]退出并重新启动游戏一次，确认主菜单右上角出现 [b]齿轮图标[/b] 即可生效。
 [/olist]
 
-[h2]包含的优化模块[/h2]
-[b]全局宿主（[code]Civ6PerfLinux_Global.dll[/code] — DX11 & DX12）：[/b]
+[hr][/hr]
+
+[h2]设置与排障[/h2]
+点击游戏主菜单右上角（齿轮图标旁）的 [b]性能优化设置[/b]，即可切换预设方案、单独开关任意全局或核心优化模块，或微调 EOS 节流、大小核绑核、存档压缩等级与缓存大小等高级参数。点击 [b]保存设置[/b] 后，请完全重启《文明6》使新配置生效。
+
+如需手动修改配置文件，Windows 与 Linux 共用的配置文件 [i]Civ6PerfLinux.ini[/i] 位于本模组创意工坊目录下的 [i]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/i]。
+
 [list]
-[*][b]SyncFix[/b] — 24 字节开放寻址哈希索引加速 [code]FGameSyncManager[/code]
-[*][b]SaveList[/b] — 64 KiB 存档头预读 + 128 KiB 读档流 LRU 预读
-[*][b]ModQuery[/b] — 合并 [code]Mods.sqlite[/code] 读锁 + 快速工坊路径前缀比对
-[*][b]FastIO[/b] — 256 KiB 存档写缓冲
-[*][b]Engine[/b] — [code]EOS_Platform_Tick[/code] 节流 + CPUID [code]0x1A[/code] 大小核 P 核绑核
-[*][b]SqliteFast[/b] — SQLite 3.13 PRAGMA 调优（32 MiB 页缓存、32 MiB 只读 mmap、内存临时表、加速临时库写入）
-[*][b]LoadFast[/b] — 按当前显示语言过滤多语言 XML（大幅减少启动与读档解析量）
-[*][b]FtsFast[/b] — FullTextSearch（文明百科/地图搜索）延迟事务批提交
-[*][b]StringInternFast[/b] — 64 分片扁平缓存消除全局字符串表自旋锁竞争
-[*][b]SaveFast[/b] — 64 位/SSE2 FastDeflate 与缓冲 Zlib 流（大幅缩短自动存档卡顿并加速读档）
-[*][b]RenderPoolFast[/b] — 预分配 DX12 瞬态上传池与 DX11/DX12 [code]UpdateSubresource[/code] 缓冲池
+[*][b]兼容排查：[/b]若怀疑与其他原生插件存在冲突，可在 [b]性能优化设置[/b] 中逐项关闭对应模块或切换保守预设，保存并重启游戏即可。
+[*][b]源码、自动构建与问题反馈：[/b][url=https://github.com/amas127/civ6-optimization-max]GitHub 项目主页[/url]
 [/list]
 
-[b]游戏核心宿主（[code]Civ6PerfLinux_GameCore.dll[/code] — [code]GameCore_XP2[/code]）：[/b]
-[list]
-[*][b]GreatWorks[/b] — 跳过对人类玩家无用的每回合巨作摆放计算，并用零分配精确 DP 加速 AI 巨作背包求解
-[*][b]PlotScan[/b] — O(1) 地块变动判断 + O(city_plots) [code]CityPlotIndex[/code] 倒排索引
-[*][b]BuildingYields[/b] — 产出前置过滤 + 外提替换表加速 [code]FindUpdateChange[/code]
-[*][b]EffectsFast[/b] — 去虚化 [code]RequirementSets[/code] + O(M+N) 零分配 [code]UpdateTrackedSubjects[/code]
-[*][b]PathfinderFast[/b] — O(dirty) 节点重置、O(log N) [code]ChunkedOpenSet[/code]（严格保持寻路等价）、单次寻路控制区缓存与 O(1) 传送门判断
-[*][b]DefFindFast[/b] — 面向 [code]DefinitionCollection::Find[/code] 慢路径的无锁 O(1) 扁平哈希表
-[*][b]ImprovementTableFast[/b] — 预索引改良设施合法地形与地貌 O(1) 规则表
-[*][b]RulesTableFast[/b] — 预索引娱乐宜居度、O(1) 排除相邻加成表、外提单位战斗分析与单遍维护费统计
-[*][b]CityEvalCache[/b] — 紧凑 L2 级无锁记忆化缓存，覆盖 [code]AI::CityEvaluationJob[/code] 与 [code]RegionEvaluator[/code]（15 项纯查询，含产出权重、区域产能成本、住房、忠诚度与坐城选址扫描）
-[*][b]SyncTrackedFast[/b] — 面向 [code]SyncObject TrackedField[/code] 的 O(1) 脏字段缓存
-[*][b]TradePathFast[/b] — 面向 [code]Trade::Pathfinder[/code] 的直接索引扁平边表与商路寻路缓存
-[*][b]CoreLookupFast[/b] — O(1) 沿海低地洪水实时索引、O(1) 科技/市政节点索引、[code]HasTech[/code] 快速短路与无锁玩家配置缓存
-[*][b]WorldCongressFix[/b] — 防护风云变幻世界议会空目标/无效投票空指针崩溃（正常投票零开销）
-[/list]
-
-[b]SQL / Lua 层（MIT，改编自 bingyang1132/civ6-performance）：[/b]
-[list]
-[*]加载期临时 SQL 索引、[code]LoadSaveMenu_Shared.lua[/code] 缓存、和而不同 Lua 修复
-[/list]
+[hr][/hr]
 
 [h2]卸载方法[/h2]
 [olist]
-[*]在游戏主菜单点击右上角 [b]齿轮图标[/b] -> 点击 [b]卸载加载器[/b] -> 再次点击确认。程序会自动清除 [code]Base/Binaries/Win64Steam/[/code] 中的 [code]winmm.dll[/code]、[code]Civ6DllLoader.runtime.dll[/code] 以及符号缓存（Linux/Proton 下直接删除，Windows 下安全改名退役）。
-[*]在模组列表停用或取消订阅 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（否则下次开局会再次安装加载器），然后重启游戏即可。
-[*][i]（Linux/Proton 可选）[/i]可从 Steam 启动选项中移除 [code]WINEDLLOVERRIDES="winmm=n,b" %command%[/code]（即使保留，[code]n,b[/code] 也会自动回退到 Wine 原生 [code]winmm[/code]，不会影响原版游戏）。
+[*]在游戏主菜单点击右上角 [b]齿轮图标[/b] -> 点击 [b]卸载加载器[/b] -> 再次点击确认。程序会自动清理游戏目录 [i]Base/Binaries/Win64Steam/[/i] 中的 winmm.dll、Civ6DllLoader.runtime.dll 及符号缓存。
+[*]在模组列表中停用或取消订阅 [b]文明6极致性能优化 (Civ6 Optimization Max)[/b]（防止下次开局重新安装加载器），然后重启游戏即可。
+[*][i]Linux / Proton（可选）：[/i]可顺手清除 Steam 启动选项中的覆盖参数；即使保留，"winmm=n,b" 在加载器卸载后也会自动回退至 Wine 原生组件，不影响原版运行。
 [/olist]
 
-[h2]配置与开源地址[/h2]
-在游戏主菜单右上角（齿轮图标左侧）点击 [b]性能优化设置[/b] 即可打开可视化配置面板，自由开关任意全局/核心优化模块、调节高级参数（EOS 节流、大小核绑核、压缩等级、缓冲与缓存大小）或切换预设。点击 [b]保存设置[/b] 后，请完全重启《文明6》以使新配置生效。
-也可直接手动编辑 [code]Binaries/Win64/Plugins/Civ6PerfLinux.ini[/code]。
-源码、自动构建与问题反馈：[url=https://github.com/amas127/civ6-optimization-max]https://github.com/amas127/civ6-optimization-max[/url]
+[hr][/hr]
 
 [h2]致谢[/h2]
 [list]
-[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url]（sociometry，Linux/Proton 分离式薄代理分支：[url=https://github.com/amas127/Civ6DllLoader]amas127/Civ6DllLoader[/url]）
-[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url]（bingyang1132）
+[*][url=https://github.com/sociometry/Civ6DllLoader]Civ6DllLoader[/url] —— 原版 DLL 加载器（作者 sociometry）
+[*][url=https://github.com/amas127/Civ6DllLoader]Civ6DllLoader 分离式薄代理分支[/url] —— 本模组使用的 Linux / Proton 兼容分支
+[*][url=https://github.com/bingyang1132/civ6-performance]civ6-performance[/url] —— SQL 与 Lua 层优化（作者 bingyang1132）
 [/list]
