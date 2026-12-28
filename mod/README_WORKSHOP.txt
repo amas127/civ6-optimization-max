@@ -57,6 +57,13 @@ Uninstall
    Manual fallback: delete Base/Binaries/Win64Steam/winmm.dll and
    Base/Binaries/Win64Steam/Civ6DllLoader.runtime.dll directly.
 
+Credits
+-------
+- Civ6DllLoader (https://github.com/sociometry/Civ6DllLoader) by sociometry
+- civ6-performance (https://github.com/bingyang1132/civ6-performance) by bingyang1132 (MIT)
+  SQL/Lua optimizations and foundational native code/targets adapted for SyncFix,
+  SaveList, ModQuery, PlotScan, GreatWorks, and BuildingYields.
+
 Source & Issue Tracker
 ----------------------
 https://github.com/amas127/civ6-optimization-max

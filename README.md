@@ -94,5 +94,5 @@ Point a Workshop upload at `dist/Civ6OptimizationMax/`, which already contains `
 
 ## License & Attribution
 
-- `civ6-optimization-max` & `civ6-perf-linux-patch`: [MIT License](LICENSE) (includes SQL/Lua optimizations derived from [bingyang1132/civ6-performance](https://github.com/bingyang1132/civ6-performance)).
+- `civ6-optimization-max` & `civ6-perf-linux-patch`: [MIT License](LICENSE) (includes SQL/Lua optimizations and foundational native code/targets adapted for `SyncFix`, `SaveList`, `ModQuery`, `PlotScan`, `GreatWorks`, and `BuildingYields` from [bingyang1132/civ6-performance](https://github.com/bingyang1132/civ6-performance)).
 - Bundled `Civ6DllLoader` binaries: forked from [sociometry/Civ6DllLoader](https://github.com/sociometry/Civ6DllLoader) and subject to its upstream terms (see `mod/THIRD_PARTY_Civ6DllLoader.txt.in`).

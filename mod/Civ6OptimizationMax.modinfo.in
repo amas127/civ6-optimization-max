@@ -6,7 +6,9 @@
           the thin shell installs BOTH Civ6DllLoader.runtime.dll and thin winmm.dll into
           Base/Binaries/Win64Steam/ and prompts for one restart (Windows & Linux/Proton).
        2. civ6-perf-linux-patch 2-host native optimization suite (Civ6PerfLinux_Global.dll +
-          Civ6PerfLinux_GameCore.dll + unified Civ6PerfLinux.ini).
+          Civ6PerfLinux_GameCore.dll + unified Civ6PerfLinux.ini; foundational native code/targets
+          for SyncFix, SaveList, ModQuery, PlotScan, GreatWorks, and BuildingYields derived from
+          bingyang1132/civ6-performance, MIT).
        3. SQL/Lua performance layer (MIT, derived from bingyang1132/civ6-performance).
      AffectsSavedGames=0: saves do not depend on this mod and remain 100% vanilla-compatible. -->
 <Mod id="@MOD_GUID@" version="@MOD_VERSION_INT@">
