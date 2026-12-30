@@ -5,13 +5,14 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TOOLCHAIN="${ROOT_DIR}/cmake/toolchain-mingw64-clang.cmake"
 LOADER_DIR="${ROOT_DIR}/Civ6DllLoader"
 PATCH_DIR="${ROOT_DIR}/civ6-perf-linux-patch"
+CATCH2_DIR="${ROOT_DIR}/third-party/Catch2"
 BUILD_LOADER="${ROOT_DIR}/build/Civ6DllLoader"
 BUILD_LOADER_TOOLS="${ROOT_DIR}/build/Civ6DllLoader-tools"
 BUILD_PATCH="${ROOT_DIR}/build/civ6-perf-linux-patch"
 BUILD_PATCH_TESTS="${ROOT_DIR}/build/civ6-perf-linux-patch-tests"
 DIST_DIR="${ROOT_DIR}/dist"
 
-if [[ ! -f "${LOADER_DIR}/CMakeLists.txt" || ! -f "${PATCH_DIR}/CMakeLists.txt" ]]; then
+if [[ ! -f "${LOADER_DIR}/CMakeLists.txt" || ! -f "${PATCH_DIR}/CMakeLists.txt" || ! -f "${CATCH2_DIR}/CMakeLists.txt" ]]; then
     echo "ERROR: submodules not initialized. Run: git submodule update --init --recursive" >&2
     exit 1
 fi
@@ -36,7 +37,8 @@ cmake -S "${PATCH_DIR}" -B "${BUILD_PATCH}" -G Ninja \
 ninja -C "${BUILD_PATCH}"
 
 echo "==> [4/6] Building & running native unit tests for civ6-perf-linux-patch"
-cmake -S "${PATCH_DIR}" -B "${BUILD_PATCH_TESTS}" -G Ninja
+cmake -S "${PATCH_DIR}" -B "${BUILD_PATCH_TESTS}" -G Ninja \
+    -DCIV6_PERF_CATCH2_DIR="${CATCH2_DIR}"
 ninja -C "${BUILD_PATCH_TESTS}"
 ctest --test-dir "${BUILD_PATCH_TESTS}" --output-on-failure
 
